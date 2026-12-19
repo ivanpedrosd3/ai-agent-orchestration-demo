@@ -1,5 +1,5 @@
 # AI Agent Orchestration Demo
-**Development candidate · MOCK provider · no external model or actions.**
+**Validated v0.1.0 · MOCK provider · no external model or actions.**
 
 A fictional customer-service queue with sales/support routing, knowledge lookup, reply composition, session history, and human approval of a synthetic ticket. React dashboard, Node.js/TypeScript rules, MySQL persistence, RabbitMQ durable delivery.
 
@@ -30,3 +30,5 @@ Confirmed persistent publish from transactional outbox; at-least-once transport,
 `npm run lint && npm run typecheck && npm run build && npm test`. Full disposable Docker integration: `./scripts/validate.sh`. Stop with `docker compose down`. Only use `down -v` to intentionally delete your demo data.
 
 [Specification](docs/SPEC.md) · [API](docs/API.md) · [Threat model](docs/THREAT_MODEL.md) · [Verification](docs/VERIFICATION.md) · [Português](README.pt-BR.md). MIT.
+
+![Verified agent dashboard](docs/screenshots/dashboard.png)

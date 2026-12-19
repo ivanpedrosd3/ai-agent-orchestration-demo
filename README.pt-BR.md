@@ -1,5 +1,5 @@
 # Demonstração de orquestração de agentes de IA
-**Candidato em desenvolvimento · provedor MOCK.** Atendimento fictício com roteamento comercial/suporte, consulta de conhecimento, composição, histórico, fila persistente e aprovação humana de ticket sintético. React, Node.js/TypeScript, MySQL, RabbitMQ.
+**Versão validada v0.1.0 · provedor MOCK.** Atendimento fictício com roteamento comercial/suporte, consulta de conhecimento, composição, histórico, fila persistente e aprovação humana de ticket sintético. React, Node.js/TypeScript, MySQL, RabbitMQ.
 
 ## Executar
 Node 26.5.0 e Docker Compose v2.
@@ -16,3 +16,5 @@ Outbox transacional, confirmação do broker, bloqueio por tarefa, deduplicaçã
 `npm run lint && npm run typecheck && npm run build && npm test`; teste integral em stack Docker descartável com `./scripts/validate.sh`. Código MIT.
 
 [Spec](docs/SPEC.md) · [API](docs/API.md) · [Segurança](docs/THREAT_MODEL.md) · [Verificação](docs/VERIFICATION.md) · [English](README.md).
+
+![Painel de agentes validado](docs/screenshots/dashboard.png)
