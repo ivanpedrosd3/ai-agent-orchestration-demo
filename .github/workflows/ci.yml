@@ -1,0 +1,28 @@
+name: Agent orchestration validation
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: '26.5.0'
+          cache: npm
+      - run: ./scripts/validate.sh
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: dashboard-evidence
+          path: artifacts/
+          if-no-files-found: ignore
+      - name: Cleanup
+        if: always()
+        run: docker compose down -v --remove-orphans

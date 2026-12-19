@@ -1,0 +1,10 @@
+node_modules
+.env
+.env.*
+.git
+coverage
+.local
+.npm-cache
+artifacts
+
+dist/

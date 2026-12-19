@@ -1,0 +1,1 @@
+import {readFile} from 'node:fs/promises';import {connect} from '../src/db.js';const pool=connect();try{for(const q of (await readFile(new URL('../migrations/001.sql',import.meta.url),'utf8')).split(';').map(x=>x.trim()).filter(Boolean))await pool.query(q);console.log('Migration applied');}finally{await pool.end();}
