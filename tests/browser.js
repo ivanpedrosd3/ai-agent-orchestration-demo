@@ -12,4 +12,4 @@ await page.getByRole('button',{name:'Approve',exact:true}).click({timeout:15000}
 await page.getByText(/Ticket:/).waitFor({timeout:15000});
 await page.setViewportSize({width:390,height:844});assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
 await page.setViewportSize({width:1280,height:980});await mkdir('artifacts',{recursive:true});await page.screenshot({path:'artifacts/dashboard.png',fullPage:true});
-}finally{await browser.close();}
+}catch(e){const p=browser.contexts()[0]?.pages()[0];if(p){await mkdir('artifacts',{recursive:true});await p.screenshot({path:'artifacts/failure.png',fullPage:true});}throw e;}finally{await browser.close();}
