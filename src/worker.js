@@ -16,9 +16,10 @@ async function processTask({id,attempt}){
   if(!task||task.status!=='queued'||task.attempt+1!==attempt)return;
   await rows(c,"UPDATE tasks SET status='running',attempt=? WHERE id=?",[attempt,id]);
   const [{n}]=await rows(c,"SELECT COUNT(*) n FROM messages WHERE session_id=? AND role='assistant'",[task.session_id]);
+  const [previous]=await rows(c,"SELECT route FROM tasks WHERE session_id=? AND status='completed' AND id<>? ORDER BY created_at DESC,id DESC LIMIT 1",[task.session_id,id]);
   const [{used}]=await rows(c,'SELECT COALESCE(SUM(tokens),0) used FROM runs WHERE task_id=?',[id]);
   const [pending]=await rows(c,'SELECT * FROM approvals WHERE task_id=? FOR UPDATE',[id]);
-  const evaluation=pending?.status==='approved'?{ok:true,value:{route:task.route,answer:task.result,tokens:0}}:await evaluate(mockProvider,{prompt:task.prompt,history:Number(n),scenario:task.scenario,attempt},Math.max(0,task.budget-Number(used)));
+  const evaluation=pending?.status==='approved'?{ok:true,value:{route:task.route,answer:task.result,tokens:0}}:await evaluate(mockProvider,{prompt:task.prompt,history:Number(n),previousRoute:previous?.route,scenario:task.scenario,attempt},Math.max(0,task.budget-Number(used)));
   async function finish(status,tokens,error=null){
    await rows(c,'INSERT INTO runs(task_id,attempt,status,tokens,error) VALUES(?,?,?,?,?)',[id,attempt,status,tokens,error]);
    await rows(c,'UPDATE tasks SET status=?,error=? WHERE id=?',[status,error,id]);

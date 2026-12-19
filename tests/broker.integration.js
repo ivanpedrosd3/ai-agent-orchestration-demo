@@ -6,6 +6,7 @@ test('actual broker, retries, approvals, deduplication, and limits',async()=>{
  const {id:sessionId}=await api('sessions',{label:'Synthetic QA customer'},201);
  const submit=async(scenario='normal',intent='reply',budget=200,prompt='What plans are available?')=>(await api('tasks',{sessionId,prompt,scenario,intent,budget},201)).id;
  const normal=await submit();assert.equal((await wait(normal,'completed')).t.route,'sales');
+ const follow=await submit('normal','reply',200,'And what about that?');assert.equal((await wait(follow,'completed')).t.route,'sales');
  const retry=await submit('retry','reply',200,'Help with order');assert.equal((await wait(retry,'completed')).t.attempt,2);
  const fail=await submit('fail');assert.equal((await wait(fail,'failed')).t.attempt,3);
  const timeout=await submit('timeout');assert.equal((await wait(timeout,'failed')).t.error,'timeout');
